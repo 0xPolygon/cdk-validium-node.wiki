@@ -1,8 +1,10 @@
-supernets2-node has a policy filter to allow or deny certain addresses from sending transactions or deploying contracts. Named policies (`send_tx`, `deploy`) have an allow/deny setting. If an address is on it's list, it is allowed/denied according to policy. If an address is not on the policy's list, it gets the opposite of the setting.
+supernets2-node has a policy filter on `eth_sendRawTransaction` to allow or deny certain addresses from sending transactions or deploying contracts. Named policies (`send_tx`, `deploy`) have an allow/deny setting. If an address is on it's list, it is allowed/denied according to policy. If an address is not on the policy's list, it gets the opposite of the setting.
 
 A policy with allow=true is an 'allow list' - addresses on the list are allowed, all others are denied.
 
 A policy with allow=false is a 'deny list' - addresses on the list are denied, all others are allowed.
+
+The policy should be configured on the `sequencer` node. Other nodes proxy `eth_sendRawTransaction` to the sequencer node.
 
 ```shell
 NAME:
